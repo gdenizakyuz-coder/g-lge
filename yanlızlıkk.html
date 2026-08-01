@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sığınak - Güvenli Alan</title>
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --primary: #6c757d;
+            --primary-light: #e9ecef;
+            --text-main: #343a40;
+            --text-muted: #6c757d;
+            --accent: #7c9082;
+            --border: #dee2e6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 85vh;
+        }
+
+        header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            background: #fff;
+        }
+
+        header h1 {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        header p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        #login-screen {
+            text-align: center;
+            padding-top: 40px;
+        }
+
+        #login-screen h2 {
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            margin-bottom: 15px;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            border-color: var(--accent);
+        }
+
+        button {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            width: 100%;
+            transition: opacity 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        nav {
+            display: flex;
+            border-top: 1px solid var(--border);
+            background: #fff;
+        }
+
+        nav button {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 12px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            cursor: pointer;
+            border-radius: 0;
+        }
+
+        nav button.active {
+            color: var(--accent);
+            font-weight: bold;
+            background: var(--primary-light);
+        }
+
+        .card {
+            background: #fafbfc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .card-header {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .card-body {
+            font-size: 0.95rem;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .support-btn {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            width: auto;
+        }
+
+        .support-btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .mood-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .mood-card {
+            background: #fafbfc;
+            border: 1px solid var(--border);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mood-card:hover {
+            border-color: var(--accent);
+        }
+
+        .mood-card h4 {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .mood-card p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        #feedback-box {
+            display: none;
+            margin-top: 15px;
+            background: var(--primary-light);
+            border-left: 4px solid var(--accent);
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Sığınak</h1>
+            <p>Baskısız, yargısız dijital köşe</p>
+        </header>
+
+        <div class="content">
+            <!-- Giriş Ekranı -->
+            <div id="login-screen" class="section active">
+                <h2>Hoş Geldin</h2>
+                <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.9rem;">Burada kimse kimseyi tanımak zorunda değil. Sadece dilediğin bir takma ad gir yeter.</p>
+                <input type="text" id="username-input" placeholder="Takma adın (Örn: Yolcu, Kahve Sever...)">
+                <button onclick="handleLogin()">İçeri Gir</button>
+            </div>
+
+            <!-- Ana Sayfa / Ruh Hali -->
+            <div id="home-section" class="section">
+                <h3 style="margin-bottom: 15px; font-size: 1.1rem;">Bugün nasıl hissediyorsun?</h3>
+                <div class="mood-grid">
+                    <div class="mood-card" onclick="selectMood('Sessiz ve Sakin')">
+                        <h4>☕ Sessiz ve Sakin</h4>
+                        <p>Sadece izlemek istiyorum</p>
+                    </div>
+                    <div class="mood-card" onclick="selectMood('Dinlemedeyim')">
+                        <h4>🎧 Dinlemedeyim</h4>
+                        <p>Birini dinlemeye hazırım</p>
+                    </div>
+                    <div class="mood-card" onclick="selectMood('Kitap / Müzik')">
+                        <h4>📖 Kitap / Müzik</h4>
+                        <p>Yalnız takılıyorum</p>
+                    </div>
+                    <div class="mood-card" onclick="selectMood('Yorgun')">
+                        <h4>🍃 Yorgun</h4>
+                        <p>Bugün biraz ağır</p>
+                    </div>
+                </div>
+
+                <!-- Dinamik Geri Bildirim Alanı -->
+                <div id="feedback-box"></div>
+
+                <div class="card" style="background: var(--primary-light); border: none; margin-top: 20px;">
+                    <h4 style="font-size: 0.9rem; margin-bottom: 5px;">Günün Küçük Adımı</h4>
+                    <p id="daily-tip" style="font-size: 0.85rem; color: var(--text-muted);"></p>
+                </div>
+            </div>
+
+            <!-- İç Dökme Duvarı -->
+            <div id="wall-section" class="section">
+                <h3 style="margin-bottom: 15px; font-size: 1.1rem;">İç Dökme Duvarı</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">Buraya yazdıkların tamamen anonimdir. Yorum yapılmaz, sadece destek olunur.</p>
+                
+                <textarea id="post-input" rows="3" placeholder="İçinden geçenleri buraya bırak..."></textarea>
+                <button onclick="addNewPost()" style="margin-bottom: 20px;">Paylaş</button>
+
+                <div id="posts-container">
+                    <div class="card">
+                        <div class="card-header">
+                            <span>Gizli Yolcu</span>
+                            <span>Bugün</span>
+                        </div>
+                        <div class="card-body">
+                            Bugün insanların arasında olmak çok yorucu geldi, eve koştum resmen.
+                        </div>
+                        <button class="support-btn" onclick="supportPost(this)">❤️ Yanındayım (4)</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav id="bottom-nav" style="display: none;">
+            <button id="nav-home" class="active" onclick="switchTab('home')">Ruh Hali</button>
+            <button id="nav-wall" onclick="switchTab('wall')">İç Dökme Duvarı</button>
+        </nav>
+    </div>
+
+    <script>
+        let currentUser = "";
+
+        // Her kategori için en az 5'er zenginleştirilmiş alternatif geri bildirim
+        const feedbacks = {
+            "Sessiz ve Sakin": [
+                "Durumun kaydedildi. Bazen kelimelere değil, sadece dinlenmeye ihtiyacımız olur. Sessizliğin tadını çıkar.",
+                "Sessizlik bir eksiklik değil, zihnin dinlenme odasıdır. Burada tamamen güvendesin.",
+                "Acele etme. Dünya dönerken senin biraz durmaya ve kendi iç sesini dinlemeye hakkın var.",
+                "Etraftaki gürültüyü kapatmak en büyük lükstür. Şu an kendi dünyandakı huzurun tadını çıkar.",
+                "Hiç konuşmak istememek de gayet normal bir haldir. Kimseye açıklama yapmak zorunda değilsin."
+            ],
+            "Dinlemedeyim": [
+                "Harika bir enerji. Etrafta ses vermeyi bekleyen pek çok kalpli insan var, iyi ki buradasın.",
+                "Başkalarına kulak vermek bazen kendi içimizdeki yaraları sarmaya başlar. Dinlemen çok değerli.",
+                "Kulak vermek, dünyadaki en sessiz ama en güçlü bağ kurma biçimidir.",
+                "Burada kalbinin kapılarını açık tuttuğun için teşekkürler. Bazen sadece bir kulak her şeyi değiştirir.",
+                "Anlaşılmayı bekleyen birine ses olmak istiyorsan, doğru yerdesin."
+            ],
+            "Kitap / Müzik": [
+                "Müziğin sesini biraz aç, kahveni al ve dış dünyayı bir süre tamamen sessize al.",
+                "En sadık dostlar bazen sayfalar veya notalardır. Seni asla yargılamazlar, keyifli dinlenmeler.",
+                "Kendi başına kalabilmek ve bunu keyifli hale getirebilmek büyük bir sanattır.",
+                "Bir sayfa çevirmek ya da yeni bir melodi keşfetmek zihni dinlendirmenin en güzel yoludur.",
+                "Yalnızlığın en güzel hali, sevdiğin bir uğraşla baş başa kalmaktır."
+            ],
+            "Yorgun": [
+                "Bugün omuzlarındaki yük ağır gelmiş olabilir. Derin bir nefes al ve buraya bırak.",
+                "Hiçbir şey yapmak zorunda değilsin. Sadece var olman, nefes alıyor olman bile şu an yeterli.",
+                "Yorulmak çok normal ve insani bir durum. Kendine karşı bugün biraz daha şefkatli ol.",
+                "Mükemmel olmak zorunda değilsin. Bugün sadece dinlenmeye odaklan.",
+                "Gün biterken kendine teşekkür et; çünkü elinden gelenin en iyisini yaptın."
+            ]
+        };
+
+        const dailyTips = [
+            "Kendine en sevdiğin bitki çayını veya kahveyi ısmarla, ekranı kapatıp sadece 2 şarkı dinle.",
+            "Pencereyi açıp 5 dakika derin nefes al ve dışarıdaki havayı hisset.",
+            "Telefonu elinden bırakıp seni mutlu eden eski bir şarkıyı mırıldan.",
+            "Bugün kendini eleştirmek yerine sadece sırtını sıvazla, elinden gelenin en iyisini yapıyorsun.",
+            "Yarım kalan bir hobiye (çizim, bulmaca, enstrüman) sadece 10 dakika ayır."
+        ];
+
+        function handleLogin() {
+            const input = document.getElementById("username-input").value.trim();
+            if (!input) {
+                alert("Lütfen bir takma ad gir.");
+                return;
+            }
+            currentUser = input;
+            document.getElementById("login-screen").classList.remove("active");
+            document.getElementById("home-section").classList.add("active");
+            document.getElementById("bottom-nav").style.display = "flex";
+            
+            const randomTip = dailyTips[Math.floor(Math.random() * dailyTips.length)];
+            document.getElementById("daily-tip").innerText = randomTip;
+        }
+
+        function selectMood(moodType) {
+            const list = feedbacks[moodType];
+            // Her tıklamada o kategorideki 5+ seçenekten rastgele biri gelir
+            const randomMessage = list[Math.floor(Math.random() * list.length)];
+            
+            const box = document.getElementById("feedback-box");
+            box.style.display = "block";
+            box.innerHTML = `<strong>Not:</strong> ${randomMessage}`;
+        }
+
+        function switchTab(tab) {
+            document.getElementById("home-section").classList.remove("active");
+            document.getElementById("wall-section").classList.remove("active");
+            document.getElementById("nav-home").classList.remove("active");
+            document.getElementById("nav-wall").classList.remove("active");
+
+            if (tab === 'home') {
+                document.getElementById("home-section").classList.add("active");
+                document.getElementById("nav-home").classList.add("active");
+            } else if (tab === 'wall') {
+                document.getElementById("wall-section").classList.add("active");
+                document.getElementById("nav-wall").classList.add("active");
+            }
+        }
+
+        function addNewPost() {
+            const text = document.getElementById("post-input").value.trim();
+            if (!text) {
+                alert("Boş bir şey paylaşamazsın.");
+                return;
+            }
+
+            const container = document.getElementById("posts-container");
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+                <div class="card-header">
+                    <span>${currentUser}</span>
+                    <span>Şimdi</span>
+                </div>
+                <div class="card-body">${text}</div>
+                <button class="support-btn" onclick="supportPost(this)">❤️ Yanındayım (1)</button>
+            `;
+
+            container.prepend(card);
+            document.getElementById("post-input").value = "";
+        }
+
+        function supportPost(btn) {
+            let currentText = btn.innerText;
+            let count = parseInt(currentText.match(/\d+/)[0]) + 1;
+            btn.innerText = `❤️ Yanındayım (${count})`;
+            btn.style.background = "var(--accent)";
+            btn.style.color = "white";
+            btn.disabled = true;
+        }
+    </script>
+</body>
+</html>
